@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestor de Monografías — UPEU Juliaca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IBM+Plex+Mono:wght@300;400;500&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #1c2330;
+  --border: #30363d;
+  --border2: rgba(255,255,255,0.06);
+  --text: #e6edf3;
+  --muted: #7d8590;
+  --gold: #d4a017;
+  --gold2: #f0c040;
+  --red: #c0392b;
+  --green: #2e7d52;
+  --green2: #40a870;
+  --blue: #1a4a7a;
+  --blue2: #4a90d9;
+  --purple: #5a3a7a;
+  --purple2: #9a6ad9;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Source Serif 4',Georgia,serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(180deg,#111820 0%,var(--bg) 100%);
+  border-bottom:1px solid var(--border);
+  padding:1.25rem 1.5rem 0;
+  position:sticky;top:0;z-index:100;
+}
+.h-top{max-width:1100px;margin:0 auto;}
+.h-brand{
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:1rem;
+}
+.h-logo{
+  width:40px;height:40px;border-radius:6px;
+  background:linear-gradient(135deg,var(--gold),var(--red));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.h-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1rem,3vw,1.4rem);
+  font-weight:700;line-height:1.1;
+}
+.h-sub{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.2em;
+  color:var(--muted);text-transform:uppercase;
+  margin-top:2px;
+}
+nav{
+  display:flex;gap:0;overflow-x:auto;
+  scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none;}
+nav button{
+  background:none;border:none;cursor:pointer;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:0.75rem 1rem;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+  transition:all 0.2s;
+}
+nav button.active{color:var(--gold);border-bottom-color:var(--gold);}
+nav button:hover:not(.active){color:var(--text);}
+
+/* ── LAYOUT ── */
+main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem;}
+.panel{display:none;}
+.panel.active{display:block;animation:fadeUp 0.25s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.two-col{display:grid;grid-template-columns:1fr 340px;gap:1.5rem;}
+@media(max-width:800px){.two-col{grid-template-columns:1fr;}}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+@media(max-width:700px){.three-col{grid-template-columns:1fr;}}
+
+/* ── CARDS ── */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:1.5rem;
+  margin-bottom:1rem;
+}
+.card-sm{padding:1rem;}
+.card.accent-gold{border-left:3px solid var(--gold);}
+.card.accent-green{border-left:3px solid var(--green2);}
+.card.accent-red{border-left:3px solid var(--red);}
+.card.accent-blue{border-left:3px solid var(--blue2);}
+.card.accent-purple{border-left:3px solid var(--purple2);}
+
+/* ── TYPOGRAPHY ── */
+.label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:0.4rem;display:block;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.3rem,3vw,1.8rem);
+  font-weight:700;line-height:1.2;
+  margin-bottom:1.5rem;
+}
+.section-title em{color:var(--gold);font-style:italic;}
+h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;font-weight:700;
+  margin-bottom:0.4rem;
+}
+p{font-size:0.95rem;line-height:1.7;color:#b0bec5;}
+
+/* ── STATS ── */
+.stats-row{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.stat{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:6px;padding:1rem;flex:1;min-width:90px;
+}
+.stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:900;
+  color:var(--gold);line-height:1;
+}
+.stat-l{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.1em;
+  color:var(--muted);text-transform:uppercase;margin-top:3px;
+}
+
+/* ── FORMS ── */
+.fgroup{margin-bottom:1rem;}
+.fgroup label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--gold);
+  display:block;margin-bottom:0.35rem;
+}
+input[type=text],input[type=date],select,textarea{
+  width:100%;background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:5px;
+  padding:0.6rem 0.85rem;
+  font-family:'Source Serif 4',serif;
+  font-size:0.9rem;color:var(--text);
+  outline:none;transition:border-color 0.2s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);}
+textarea{resize:vertical;min-height:120px;line-height:1.7;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+/* ── BUTTONS ── */
+.btn{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.12em;
+  text-transform:uppercase;cursor:pointer;
+  padding:0.55rem 1.1rem;border-radius:5px;
+  border:none;transition:all 0.18s;
+}
+.btn-gold{background:var(--gold);color:#0d1117;font-weight:600;}
+.btn-gold:hover{background:var(--gold2);}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn-ghost:hover{background:var(--surface2);}
+.btn-green{background:var(--green);color:white;}
+.btn-green:hover{background:var(--green2);}
+.btn-red{background:var(--red);color:white;}
+.btn-red:hover{opacity:0.85;}
+.btn-row{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;}
+
+/* ── PROGRESS ── */
+.prog-wrap{
+  background:var(--bg);border-radius:4px;
+  height:6px;overflow:hidden;margin-top:0.5rem;
+}
+.prog-bar{
+  height:100%;border-radius:4px;
+  transition:width 0.5s ease;
+  background:linear-gradient(90deg,var(--gold),var(--green2));
+}
+.prog-label{
+  display:flex;justify-content:space-between;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.6rem;color:var(--muted);
+  margin-top:0.3rem;
+}
+
+/* ── ESTRUCTURA DE MONOGRAFÍA ── */
+.chapter-tree{list-style:none;}
+.chapter-item{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:6px;margin-bottom:0.5rem;
+  overflow:hidden;
+}
+.chapter-head{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:0.85rem 1rem;cursor:pointer;
+}
+.chapter-num{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.65rem;color:var(--gold);
+  font-weight:600;flex-shrink:0;
+}
+.chapter-name{font-size:0.9rem;font-weight:600;flex:1;}
+.chapter-status{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.55rem;padding:0.2rem 0.6rem;
+  border-radius:20px;flex-shrink:0;
+}
+.st-pending{background:rgba(212,160,23,0.15);color:var(--gold);}
+.st-progress{background:rgba(74,144,217,0.15);color:var(--blue2);}
+.st-done{background:rgba(64,168,112,0.15);color:var(--green2);}
+.chapter-body{
+  padding:0 1rem 1rem;
+  display:none;
+  border-top:1px solid var(--border);
+}
+.chapter-body.open{display:block;}
+.sub-item{
+  display:flex;align-items:center;gap:0.5rem;
+  padding:0.4rem 0;
+  border-bottom:1px solid var(--border2);
+  font-size:0.85rem;color:var(--muted);
+}
+.sub-item:last-child{border-bottom:none;}
+.sub-check{
+  width:16px;height:16px;border-radius:3px;
+  border:1px solid var(--border);
+  background:transparent;cursor:pointer;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:0.6rem;transition:all 0.15s;
+}
+.sub-check.done{background:var(--green2);border-color:var(--green2);color:white;}
+
+/* ── EJERCICIOS ACADÉMICOS ── */
+.ej-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;margin-bottom:1rem;overflow:hidden;
+}
+.ej-head{
+  padding:1.25rem 1.5rem;
+  display:flex;gap:1rem;align-items:flex-start;
+  cursor:pointer;
+}
+.ej-num{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:900;
+  color:var(--gold);opacity:0.3;line-height:1;flex-shrink:0;
+}
+.ej-body{padding:0 1.5rem 1.5rem;border-top:1px solid var(--border);display:none;}
+.ej-body.open{display:block;}
+.prompt-box{
+  background:var(--bg);border-left:3px solid var(--gold);
+  border-radius:0 5px 5px 0;padding:0.85rem 1rem;
+  font-style:italic;font-size:0.9rem;
+  line-height:1.7;color:#ccc;margin:0.75rem 0;
+}
+.step-list{list-style:none;margin:0.75rem 0;}
+.step-list li{
+  display:flex;gap:0.75rem;
+  margin-bottom:0.5rem;font-size:0.88rem;
+  line-height:1.5;color:#b0bec5;
+}
+.step-n{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.65rem;color:var(--gold);
+  flex-shrink:0;margin-top:2px;
+}
+
+/* ── REFERENCIA APA ── */
+.ref-item{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:6px;padding:1rem;margin-bottom:0.5rem;
+}
+.ref-tipo{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.1em;
+  text-transform:uppercase;padding:0.15rem 0.5rem;
+  border-radius:20px;margin-bottom:0.5rem;
+  display:inline-block;
+}
+.rt-libro{background:rgba(212,160,23,0.15);color:var(--gold);}
+.rt-articulo{background:rgba(74,144,217,0.15);color:var(--blue2);}
+.rt-tesis{background:rgba(154,106,217,0.15);color:var(--purple2);}
+.rt-web{background:rgba(64,168,112,0.15);color:var(--green2);}
+.ref-cita{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.7rem;color:#888;
+  background:var(--bg);padding:0.3rem 0.6rem;
+  border-radius:3px;margin-top:0.4rem;
+  cursor:pointer;transition:background 0.15s;
+}
+.ref-cita:hover{background:var(--surface);}
+
+/* ── HÁBITOS ── */
+.habit-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:0.5rem;}
+.hd{
+  aspect-ratio:1;border:1px solid var(--border);
+  border-radius:2px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.5rem;color:var(--muted);
+  background:var(--bg);transition:all 0.12s;
+}
+.hd:hover:not(.hdone){background:var(--surface2);}
+.hd.hdone{background:var(--green2);border-color:var(--green2);color:white;}
+.hd.htoday{border-color:var(--gold);border-width:2px;}
+
+/* ── TIMER ── */
+.timer-big{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:2.5rem;font-weight:300;
+  color:var(--gold);text-align:center;
+  letter-spacing:0.1em;margin:0.75rem 0;
+}
+
+/* ── MODAL ── */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.8);z-index:200;
+  align-items:center;justify-content:center;padding:1rem;
+}
+.overlay.open{display:flex;}
+.modal{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:2rem;
+  max-width:640px;width:100%;max-height:90vh;overflow-y:auto;
+  box-shadow:0 24px 64px rgba(0,0,0,0.6);
+}
+
+/* ── BADGE ── */
+.badge{
+  display:inline-block;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:0.15rem 0.5rem;border-radius:20px;
+  border:1px solid var(--border);
+  color:var(--muted);
+}
+.badge.gold{background:rgba(212,160,23,0.1);color:var(--gold);border-color:rgba(212,160,23,0.3);}
+.badge.green{background:rgba(64,168,112,0.1);color:var(--green2);border-color:rgba(64,168,112,0.3);}
+.badge.blue{background:rgba(74,144,217,0.1);color:var(--blue2);border-color:rgba(74,144,217,0.3);}
+.badge.red{background:rgba(192,57,43,0.1);color:#e57373;border-color:rgba(192,57,43,0.3);}
+
+/* ── MISC ── */
+.wc-row{
+  display:flex;justify-content:space-between;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.6rem;color:var(--muted);
+  margin-top:0.3rem;
+}
+.divider{border:none;border-top:1px solid var(--border);margin:1.5rem 0;}
+.empty{text-align:center;padding:3rem 1rem;color:var(--muted);}
+.empty-ico{font-size:2rem;margin-bottom:0.5rem;opacity:0.3;}
+.tag-row{display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.3rem;}
+.toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-left:3px solid var(--gold);
+  padding:0.7rem 1.2rem;border-radius:6px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.08em;
+  transform:translateY(80px);opacity:0;
+  transition:all 0.3s;z-index:300;
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+}
+.toast.show{transform:translateY(0);opacity:1;}
+hr{border:none;border-top:1px solid var(--border);margin:1rem 0;}
+small{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header>
+<div class="h-top">
+  <div class="h-brand">
+    <div class="h-logo">📜</div>
+    <div>
+      <div class="h-title">Gestor de Monografías y Redacción Académica</div>
+      <div class="h-sub">UPEU Juliaca · Ingeniería de Industrias Alimentarias · Sistema 80/20</div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:0.5rem;align-items:center;">
+      <span id="header-palabras" style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--muted);"></span>
+    </div>
+  </div>
+  <nav>
+    <button class="active" onclick="show('inicio')">◉ Inicio</button>
+    <button onclick="show('monografia')">📄 Mi Monografía</button>
+    <button onclick="show('escritura')">✍ Escritura</button>
+    <button onclick="show('referencias')">🔖 Referencias</button>
+    <button onclick="show('ejercicios')">🎯 Ejercicios</button>
+    <button onclick="show('habitos')">◎ Hábitos</button>
+    <button onclick="show('exportar')">↗ Exportar</button>
+  </nav>
+</div>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════ INICIO -->
+<div id="panel-inicio" class="panel active">
+  <span class="label">Panel principal</span>
+  <div class="section-title">Tu progreso <em>académico</em></div>
+
+  <div class="stats-row" id="stats"></div>
+
+  <div class="two-col">
+    <div>
+      <div class="card accent-gold" style="margin-bottom:1rem;">
+        <span class="label">Sistema 80/20 — Regla de Pareto para la escritura</span>
+        <h3 style="margin-bottom:0.5rem;">El 20% que genera el 80% de tu avance</h3>
+        <div style="display:grid;grid-template-columns:4fr 1fr;gap:2px;height:36px;border-radius:5px;overflow:hidden;margin:0.75rem 0;">
+          <div style="background:var(--green);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:white;letter-spacing:0.1em;">80% — ESCRITURA DIARIA</div>
+          <div style="background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:white;">20%</div>
+        </div>
+        <p style="font-size:0.85rem;margin-bottom:0.3rem;"><strong style="color:var(--text);">80% (práctica):</strong> Escribir aunque sea 15 minutos diarios, hacer fichas de lectura, avanzar una sección por semana.</p>
+        <p style="font-size:0.85rem;"><strong style="color:var(--text);">20% (técnica):</strong> Aprender normas APA, metodología, estructura IMRYD. Esto apoya pero no reemplaza escribir.</p>
+      </div>
+
+      <div class="card accent-green">
+        <span class="label">Progreso general de tu monografía</span>
+        <div id="inicio-progreso"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card card-sm accent-gold" style="margin-bottom:1rem;">
+        <span class="label">Tarea del día</span>
+        <div id="tarea-hoy"></div>
+      </div>
+
+      <div class="card card-sm">
+        <span class="label">Última escritura</span>
+        <div id="ultima-escritura"></div>
+      </div>
+
+      <div class="card card-sm" style="margin-top:1rem;">
+        <span class="label">Recordatorio metodológico</span>
+        <div id="consejo-rotativo" style="font-style:italic;font-size:0.88rem;color:#ccc;line-height:1.6;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ MONOGRAFÍA -->
+<div id="panel-monografia" class="panel">
+  <span class="label">Estructura y avance</span>
+  <div class="section-title">Mi <em>Monografía</em></div>
+
+  <div class="two-col">
+    <div>
+      <!-- Datos del proyecto -->
+      <div class="card accent-gold" style="margin-bottom:1rem;">
+        <span class="label">Datos del proyecto</span>
+        <div class="grid2">
+          <div class="fgroup">
+            <label>Título de la monografía</label>
+            <input type="text" id="mono-titulo" placeholder="Ej: Análisis de calidad fisicoquímica y microbiológica de leche cruda en la finca UPEU Juliaca" oninput="autoGuardarMono()">
+          </div>
+          <div class="fgroup">
+            <label>Curso / Asignatura</label>
+            <input type="text" id="mono-curso" placeholder="Ej: Tecnología de Lácteos" oninput="autoGuardarMono()">
+          </div>
+        </div>
+        <div class="grid3">
+          <div class="fgroup">
+            <label>Autor</label>
+            <input type="text" id="mono-autor" placeholder="Tu nombre completo" oninput="autoGuardarMono()">
+          </div>
+          <div class="fgroup">
+            <label>Docente asesor</label>
+            <input type="text" id="mono-asesor" placeholder="Nombre del docente" oninput="autoGuardarMono()">
+          </div>
+          <div class="fgroup">
+            <label>Fecha de entrega</label>
+            <input type="date" id="mono-fecha" oninput="autoGuardarMono()">
+          </div>
+        </div>
+        <div class="fgroup">
+          <label>Hipótesis / Pregunta de investigación</label>
+          <input type="text" id="mono-hipotesis" placeholder="Ej: ¿Cuál es la calidad microbiológica de la leche cruda producida en la finca universitaria UPEU Juliaca?" oninput="autoGuardarMono()">
+        </div>
+        <div class="grid2">
+          <div class="fgroup">
+            <label>Tipo de documento</label>
+            <select id="mono-tipo" onchange="autoGuardarMono()">
+              <option value="monografia">Monografía</option>
+              <option value="informe">Informe de laboratorio</option>
+              <option value="tesis">Tesis de pregrado</option>
+              <option value="ensayo">Ensayo académico</option>
+              <option value="proyecto">Proyecto de investigación</option>
+              <option value="articulo">Artículo científico</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label>Estado general</label>
+            <select id="mono-estado" onchange="autoGuardarMono()">
+              <option value="inicio">Inicio — definiendo tema</option>
+              <option value="planeacion">Planeación — estructura lista</option>
+              <option value="desarrollo">Desarrollo — escribiendo</option>
+              <option value="revision">Revisión — corrigiendo</option>
+              <option value="finalizado">Finalizado</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estructura IMRYD / capítulos -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <span class="label" style="margin:0;">Estructura de capítulos</span>
+          <button class="btn btn-ghost" onclick="abrirModalCapitulo()">+ Agregar sección</button>
+        </div>
+        <ul class="chapter-tree" id="chapter-tree"></ul>
+      </div>
+    </div>
+
+    <div>
+      <!-- Contador de palabras objetivo -->
+      <div class="card card-sm accent-green" style="margin-bottom:1rem;">
+        <span class="label">Meta de palabras</span>
+        <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.5rem;">
+          <input type="number" id="meta-palabras" value="5000" min="500" max="100000" style="width:120px;" oninput="actualizarMeta()">
+          <span style="font-size:0.85rem;color:var(--muted);">palabras objetivo</span>
+        </div>
+        <div class="prog-wrap" style="height:10px;">
+          <div class="prog-bar" id="meta-bar" style="width:0%"></div>
+        </div>
+        <div class="prog-label">
+          <span id="meta-actual">0 escritas</span>
+          <span id="meta-pct">0%</span>
+        </div>
+      </div>
+
+      <!-- Días hasta entrega -->
+      <div class="card card-sm accent-red" style="margin-bottom:1rem;" id="dias-card">
+        <span class="label">Cuenta regresiva</span>
+        <div id="dias-entrega"></div>
+      </div>
+
+      <!-- Checklist rápida -->
+      <div class="card card-sm">
+        <span class="label">Checklist de calidad</span>
+        <div id="checklist-general"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ ESCRITURA -->
+<div id="panel-escritura" class="panel">
+  <span class="label">Redacción y borradores</span>
+  <div class="section-title">Escritura <em>académica</em></div>
+
+  <div class="two-col">
+    <div>
+      <div class="card accent-gold" style="margin-bottom:1rem;">
+        <span class="label">Nueva entrada de escritura</span>
+        <div class="grid2">
+          <div class="fgroup">
+            <label>Título / referencia</label>
+            <input type="text" id="esc-titulo" placeholder="Ej: Borrador Introducción v2">
+          </div>
+          <div class="fgroup">
+            <label>Sección</label>
+            <select id="esc-seccion" style="width:100%">
+              <option value="introduccion">Introducción</option>
+              <option value="objetivos">Objetivos</option>
+              <option value="marco">Marco teórico</option>
+              <option value="metodologia">Metodología</option>
+              <option value="resultados">Resultados</option>
+              <option value="discusion">Discusión</option>
+              <option value="conclusiones">Conclusiones</option>
+              <option value="referencias">Referencias</option>
+              <option value="otro">Otra sección</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="fgroup">
+            <label>Tipo de escritura</label>
+            <select id="esc-tipo">
+              <option value="borrador">Borrador inicial</option>
+              <option value="revision">Revisión</option>
+              <option value="final">Versión final</option>
+              <option value="ficha">Ficha de lectura</option>
+              <option value="resumen">Resumen de fuente</option>
+              <option value="nota">Nota metodológica</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label>Tiempo de escritura (min)</label>
+            <input type="number" id="esc-tiempo" value="25" min="1" max="180" style="width:100%">
+          </div>
+        </div>
+        <div class="fgroup">
+          <label>Texto</label>
+          <textarea id="esc-texto" rows="10" placeholder="Escribe aquí tu borrador, ficha o nota. La primera versión no tiene que ser perfecta — solo tiene que existir."></textarea>
+          <div class="wc-row">
+            <span id="esc-wc">0 palabras</span>
+            <span style="font-style:italic;">Primera ley: escribe antes de perfeccionar.</span>
+          </div>
+        </div>
+        <div class="fgroup">
+          <label>Notas / Fuentes usadas en esta sesión</label>
+          <input type="text" id="esc-notas" placeholder="Ej: Basado en Ranken (2000), FAO (2019)...">
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="guardarEscritura()">Guardar borrador</button>
+          <button class="btn btn-ghost" onclick="iniciarPomodoro()">🍅 Pomodoro 25 min</button>
+          <button class="btn btn-ghost" onclick="limpiarEscritura()">Limpiar</button>
+        </div>
+      </div>
+
+      <!-- POMODORO -->
+      <div class="card" id="pomodoro-card" style="display:none;">
+        <span class="label">Temporizador Pomodoro</span>
+        <div class="timer-big" id="pomo-display">25:00</div>
+        <div style="text-align:center;margin-bottom:0.75rem;">
+          <span id="pomo-label" style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--muted);">Sesión de trabajo</span>
+        </div>
+        <div class="btn-row" style="justify-content:center;">
+          <button class="btn btn-green" onclick="startPomo()">▶ Iniciar</button>
+          <button class="btn btn-ghost" onclick="pausePomo()">⏸ Pausar</button>
+          <button class="btn btn-ghost" onclick="resetPomo()">↺ Reiniciar</button>
+          <button class="btn btn-ghost" onclick="closePomo()">✕</button>
+        </div>
+      </div>
+
+      <span class="label">Borradores guardados</span>
+      <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap;">
+        <select id="filtro-seccion" onchange="renderEscrituras()" style="font-size:0.8rem;">
+          <option value="">Todas las secciones</option>
+          <option value="introduccion">Introducción</option>
+          <option value="objetivos">Objetivos</option>
+          <option value="marco">Marco teórico</option>
+          <option value="metodologia">Metodología</option>
+          <option value="resultados">Resultados</option>
+          <option value="discusion">Discusión</option>
+          <option value="conclusiones">Conclusiones</option>
+        </select>
+        <select id="filtro-tipo-esc" onchange="renderEscrituras()" style="font-size:0.8rem;">
+          <option value="">Todos los tipos</option>
+          <option value="borrador">Borrador</option>
+          <option value="revision">Revisión</option>
+          <option value="final">Final</option>
+          <option value="ficha">Ficha</option>
+        </select>
+      </div>
+      <div id="escrituras-list"></div>
+    </div>
+
+    <div>
+      <!-- Guía de redacción por sección -->
+      <div class="card card-sm accent-blue" style="margin-bottom:1rem;">
+        <span class="label">Guía rápida — ¿Qué va en cada sección?</span>
+        <div id="guia-secciones"></div>
+      </div>
+
+      <!-- Conectores académicos -->
+      <div class="card card-sm">
+        <span class="label">Conectores y frases académicas</span>
+        <div id="conectores-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ REFERENCIAS -->
+<div id="panel-referencias" class="panel">
+  <span class="label">Gestión bibliográfica</span>
+  <div class="section-title">Referencias <em>APA 7</em></div>
+
+  <div class="two-col">
+    <div>
+      <div class="card accent-gold" style="margin-bottom:1rem;">
+        <span class="label">Agregar nueva referencia</span>
+        <div class="grid2">
+          <div class="fgroup">
+            <label>Tipo de fuente</label>
+            <select id="ref-tipo" onchange="mostrarCamposRef()" style="width:100%">
+              <option value="libro">Libro</option>
+              <option value="articulo">Artículo científico</option>
+              <option value="tesis">Tesis</option>
+              <option value="web">Sitio web</option>
+              <option value="norma">Norma técnica</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label>Año</label>
+            <input type="text" id="ref-year" placeholder="2023" style="width:100%">
+          </div>
+        </div>
+        <div class="fgroup">
+          <label>Autor(es) <small style="color:var(--muted)">(Apellido, N. / Apellido, N. y Apellido, N.)</small></label>
+          <input type="text" id="ref-autor" placeholder="Ej: García, A. y López, B.">
+        </div>
+        <div class="fgroup">
+          <label>Título</label>
+          <input type="text" id="ref-titulo" placeholder="Título del libro, artículo o tesis">
+        </div>
+        <div id="campos-extra-ref"></div>
+        <div class="fgroup">
+          <label>DOI / URL (opcional)</label>
+          <input type="text" id="ref-doi" placeholder="https://doi.org/... o URL">
+        </div>
+        <div class="fgroup">
+          <label>Palabras clave (para buscar)</label>
+          <input type="text" id="ref-tags" placeholder="Ej: leche, calidad, microbiología">
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="guardarRef()">Guardar referencia</button>
+          <button class="btn btn-ghost" onclick="previsualizarAPA()">Vista previa APA</button>
+        </div>
+        <div id="apa-preview" style="display:none; margin-top:0.75rem; background:var(--bg); padding:0.85rem; border-radius:5px; font-size:0.85rem; line-height:1.7; color:#ccc; border-left:3px solid var(--gold);"></div>
+      </div>
+
+      <span class="label">Mis referencias</span>
+      <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;">
+        <input type="text" id="buscar-ref" placeholder="Buscar por autor, título o palabra clave..." oninput="renderRefs()" style="flex:1;font-size:0.8rem;">
+        <select id="filtro-ref-tipo" onchange="renderRefs()" style="font-size:0.8rem;">
+          <option value="">Todos</option>
+          <option value="libro">Libros</option>
+          <option value="articulo">Artículos</option>
+          <option value="tesis">Tesis</option>
+          <option value="web">Web</option>
+        </select>
+      </div>
+      <div id="refs-list"></div>
+    </div>
+
+    <div>
+      <div class="card card-sm accent-blue" style="margin-bottom:1rem;">
+        <span class="label">Formato APA 7 — Guía rápida</span>
+        <div id="guia-apa"></div>
+      </div>
+      <div class="card card-sm accent-green">
+        <span class="label">Cómo citar en el texto</span>
+        <div id="guia-cita-texto"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ EJERCICIOS -->
+<div id="panel-ejercicios" class="panel">
+  <span class="label">Entrenamiento escritural académico</span>
+  <div class="section-title">Ejercicios de <em>Redacción</em></div>
+  <div id="ejercicios-container"></div>
+</div>
+
+<!-- ══════════════════════════════ HÁBITOS -->
+<div id="panel-habitos" class="panel">
+  <span class="label">Sistema 80/20 de hábitos</span>
+  <div class="section-title">Rastreador de <em>30 días</em></div>
+
+  <div class="card accent-red" style="margin-bottom:1.5rem;">
+    <h3>La regla más importante</h3>
+    <p style="margin-top:0.4rem;">No necesitas escribir perfecto. Solo necesitas <em style="color:var(--gold);">escribir</em>. Una oración al día mantiene el hábito. Diez oraciones lo fortalecen. Un párrafo lo consolida. El perfeccionismo es el enemigo número uno del investigador.</p>
+  </div>
+
+  <div id="habitos-panel"></div>
+  <hr>
+  <div class="card card-sm accent-gold">
+    <span class="label">Nota rápida de sesión</span>
+    <textarea id="nota-sesion" placeholder="¿Qué escribiste hoy? ¿Qué dificultad encontraste? ¿Qué debes resolver mañana?" style="min-height:90px;"></textarea>
+    <div class="btn-row">
+      <button class="btn btn-gold" onclick="guardarNotaSesion()">Guardar nota</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ EXPORTAR -->
+<div id="panel-exportar" class="panel">
+  <span class="label">Exportar y respaldar</span>
+  <div class="section-title">Tu trabajo <em>portátil</em></div>
+  <div class="two-col">
+    <div>
+      <div class="card accent-green" style="margin-bottom:1rem;">
+        <span class="label">Resumen del archivo</span>
+        <div id="export-summary"></div>
+      </div>
+      <div class="card">
+        <span class="label">Opciones de exportación</span>
+        <p style="margin-bottom:1rem;font-size:0.88rem;">Exporta tu monografía completa como documento HTML listo para imprimir o convertir a PDF. Incluye borradores, referencias en APA y estructura.</p>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="exportHTML()">↗ Exportar monografía HTML</button>
+          <button class="btn btn-ghost" onclick="exportRefs()">📚 Solo referencias APA</button>
+          <button class="btn btn-ghost" onclick="exportJSON()">{ } Respaldo JSON</button>
+        </div>
+        <hr>
+        <div class="btn-row">
+          <button class="btn btn-red" onclick="borrarTodo()">✕ Borrar todo</button>
+        </div>
+        <small style="display:block;margin-top:0.5rem;">* El JSON es un respaldo completo que puedes importar más tarde.</small>
+      </div>
+    </div>
+    <div>
+      <div class="card card-sm accent-gold">
+        <span class="label">Antes de entregar — Lista final</span>
+        <div id="lista-final"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- MODAL CAPÍTULO -->
+<div class="overlay" id="modal-cap">
+  <div class="modal">
+    <h3 style="margin-bottom:1rem;">Agregar sección</h3>
+    <div class="fgroup">
+      <label>Número</label>
+      <input type="text" id="cap-num" placeholder="Ej: I, II, 1, 2.1">
+    </div>
+    <div class="fgroup">
+      <label>Nombre de la sección</label>
+      <input type="text" id="cap-nombre" placeholder="Ej: Marco Teórico">
+    </div>
+    <div class="fgroup">
+      <label>Estado</label>
+      <select id="cap-estado" style="width:100%">
+        <option value="pending">Pendiente</option>
+        <option value="progress">En progreso</option>
+        <option value="done">Completado</option>
+      </select>
+    </div>
+    <div class="fgroup">
+      <label>Subsecciones (una por línea)</label>
+      <textarea id="cap-subs" placeholder="Definición de leche cruda&#10;Composición fisicoquímica&#10;Normativa peruana NTP 202.001" style="min-height:100px;"></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-gold" onclick="guardarCapitulo()">Guardar</button>
+      <button class="btn btn-ghost" onclick="cerrarModal('modal-cap')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EJERCICIO -->
+<div class="overlay" id="modal-ej">
+  <div class="modal">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;letter-spacing:0.2em;color:var(--gold);margin-bottom:0.25rem;" id="mej-label"></div>
+    <h3 id="mej-titulo" style="margin-bottom:0.5rem;"></h3>
+    <div id="mej-desc" style="font-size:0.88rem;color:#aaa;margin-bottom:0.75rem;line-height:1.6;"></div>
+    <div class="prompt-box" id="mej-prompt"></div>
+    <div id="mej-timer-wrap">
+      <div class="timer-big" id="mej-timer">00:00</div>
+      <div class="btn-row" style="justify-content:center;margin-bottom:0.75rem;">
+        <button class="btn btn-green" onclick="mejStart()">▶</button>
+        <button class="btn btn-ghost" onclick="mejStop()">⏸</button>
+        <button class="btn btn-ghost" onclick="mejReset()">↺</button>
+      </div>
+    </div>
+    <div class="fgroup">
+      <label>Tu escritura</label>
+      <textarea id="mej-texto" rows="8" placeholder="Escribe sin corregir. Sin detenerte. La revisión viene después."></textarea>
+      <div class="wc-row"><span id="mej-wc">0 palabras</span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-gold" onclick="guardarEjercicio()">Guardar en escritura</button>
+      <button class="btn btn-ghost" onclick="cerrarModal('modal-ej')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════ STORE
+const S = {
+  get: k => { try { return JSON.parse(localStorage.getItem('gmr_'+k)); } catch { return null; } },
+  set: (k,v) => { try { localStorage.setItem('gmr_'+k, JSON.stringify(v)); } catch(e){} }
+};
+const getMono = () => S.get('mono') || {};
+const getEscs = () => S.get('escrituras') || [];
+const getRefs = () => S.get('refs') || [];
+const getHabs = () => S.get('habitos') || {};
+const getCaps = () => S.get('caps') || getDefaultCaps();
+
+function getDefaultCaps() {
+  return [
+    { id:1, num:'I', nombre:'Introducción', estado:'pending', subs:['Planteamiento del problema','Justificación','Objetivos (general y específicos)','Hipótesis'] },
+    { id:2, num:'II', nombre:'Marco Teórico', estado:'pending', subs:['Antecedentes de investigación','Bases teóricas','Definición de términos'] },
+    { id:3, num:'III', nombre:'Materiales y Métodos', estado:'pending', subs:['Lugar y fecha','Materiales y equipos','Metodología','Análisis estadístico'] },
+    { id:4, num:'IV', nombre:'Resultados y Discusión', estado:'pending', subs:['Resultados (tablas y figuras)','Discusión comparativa con literatura'] },
+    { id:5, num:'V', nombre:'Conclusiones', estado:'pending', subs:['Conclusiones por objetivo','Recomendaciones'] },
+    { id:6, num:'VI', nombre:'Referencias Bibliográficas', estado:'pending', subs:['Lista en formato APA 7'] },
+    { id:7, num:'VII', nombre:'Anexos', estado:'pending', subs:['Fotos','Datos crudos','Análisis de laboratorio'] },
+  ];
+}
+
+// ══════════════════════════════ DATA
+const EJERCICIOS_AC = [
+  {
+    id:1, emoji:'🎯', titulo:'La oración tesis', tag:'Argumento central', tiempo:15,
+    desc:'El error más común en monografías es no tener una tesis clara. Una oración tesis dice: QUÉ demuestras + POR QUÉ importa + CÓMO lo harás. Sin esto, el lector no sabe qué está leyendo.',
+    pasos:['Escribe el tema de tu monografía en una sola oración simple.','Ahora agrégale la razón por la cual es importante (para quién, para qué).','Ahora agrégale cómo lo vas a demostrar (con qué análisis, datos, experimentos).','Compara tus tres versiones. La tercera es tu oración tesis.','Ponla en la primera página. Todo lo demás debe apoyarla.'],
+    prompt:'Mala tesis: "Esta monografía trata sobre la leche." Buena tesis: "El presente trabajo demuestra que la leche cruda producida en la finca UPEU Juliaca presenta niveles microbiológicos fuera del rango establecido por la NTP 202.001, lo que evidencia la necesidad de implementar buenas prácticas de ordeño y manejo." — Escribe tu oración tesis.'
+  },
+  {
+    id:2, emoji:'🔄', titulo:'Parafrasear sin copiar', tag:'Integridad académica', tiempo:20,
+    desc:'Citar no es copiar. Parafrasear es demostrar que entendiste la fuente lo suficiente como para explicarla con tus propias palabras. Es la habilidad más importante de la redacción académica.',
+    pasos:['Lee un párrafo de tu marco teórico completamente.','Cierra el libro o PDF. No lo mires.','Escribe lo que entendiste en tus propias palabras.','Agrega la cita al final: (Autor, año, p. X).','Compara tu versión con el original. ¿Conservaste la idea sin copiar las palabras?'],
+    prompt:'Texto original: "La leche es una secreción nutritiva de color blanquecino opaco producida por las glándulas mamarias..." — Escribe una paráfrasis que podría ir en tu marco teórico. Luego agrega la cita APA correspondiente.'
+  },
+  {
+    id:3, emoji:'📊', titulo:'De datos a discusión', tag:'Resultados y análisis', tiempo:25,
+    desc:'El error típico de estudiantes de ingeniería es presentar los datos y no interpretarlos. Los resultados son lo que encontraste; la discusión es lo que significa. Son secciones diferentes y ambas son obligatorias.',
+    pasos:['Escribe un resultado técnico de tu experimento o análisis (solo datos, sin interpretar).','En el siguiente párrafo, compara ese resultado con un valor de referencia (norma, literatura, otro estudio).','Explica la diferencia: ¿es esperada, preocupante, positiva?','Agrega una oración sobre la causa probable.','Agrega una oración sobre la implicación práctica para la ingeniería alimentaria.'],
+    prompt:'Resultado ejemplo: "El recuento de bacterias mesófilas aerobias fue de 8.2 × 10⁵ UFC/mL." — Escribe primero el párrafo de RESULTADOS y luego el párrafo de DISCUSIÓN de este dato.'
+  },
+  {
+    id:4, emoji:'🧩', titulo:'El párrafo académico perfecto', tag:'Estructura textual', tiempo:20,
+    desc:'Todo párrafo académico tiene tres partes: ORACIÓN TÓPICA (qué vas a decir), DESARROLLO (evidencia, datos, argumento) y ORACIÓN DE CIERRE (qué concluyes o cómo conecta con lo siguiente). Un párrafo que no tiene las tres partes está incompleto.',
+    pasos:['Elige cualquier idea de tu marco teórico que aún no has escrito bien.','Escribe una sola oración que diga exactamente qué va a tratar este párrafo.','Escribe 3-5 oraciones de desarrollo: datos, citas, argumentos.','Escribe una oración de cierre que concluya o conecte con el siguiente párrafo.','Revisa: ¿tiene las tres partes? ¿Cada oración pertenece a la misma idea?'],
+    prompt:'Escribe un párrafo académico completo sobre cualquier tema de tu marco teórico usando la estructura: Oración tópica → Desarrollo (con al menos una cita) → Oración de cierre.'
+  },
+  {
+    id:5, emoji:'⚗️', titulo:'La sección de Metodología', tag:'Reproducibilidad', tiempo:30,
+    desc:'La metodología es la sección más técnica de una monografía. Debe ser tan clara que otro investigador pueda repetir exactamente lo que hiciste. Si alguien lee tu metodología y no puede reproducir tu experimento, necesitas reescribirla.',
+    pasos:['Escribe el lugar y la fecha de tu trabajo (laboratorio, finca, planta).','Describe los materiales y equipos con nombre, modelo y especificación.','Escribe los pasos del procedimiento en orden cronológico. Usa verbos en pasado: "Se pesaron 10 g de muestra..."','Describe cómo analizaste los datos (programa, prueba estadística, norma aplicada).','Lee tu metodología como si fueras un extraño. ¿Puedes repetir el experimento?'],
+    prompt:'Escribe la sección de Materiales y Métodos de un análisis que ya hayas realizado en la UPEU. Incluye: lugar, equipos, procedimiento paso a paso y análisis estadístico.'
+  },
+  {
+    id:6, emoji:'📝', titulo:'Escribir la introducción al final', tag:'Estrategia narrativa', tiempo:25,
+    desc:'La introducción es la sección que más cuesta escribir al inicio porque aún no sabes todo lo que vas a demostrar. El truco de los investigadores experimentados: escribe la introducción DESPUÉS de tener los resultados. Así ya sabes a dónde llevas al lector.',
+    pasos:['Escribe el CONTEXTO: por qué este tema es importante en Perú/Puno/UPEU.','Escribe el PROBLEMA: qué vacío de conocimiento o problema práctico existe.','Escribe la JUSTIFICACIÓN: para qué sirve tu trabajo, quién se beneficia.','Escribe los OBJETIVOS (general y específicos) de forma precisa.','Escribe la HIPÓTESIS si tu tipo de trabajo lo requiere.'],
+    prompt:'Escribe los primeros dos párrafos de tu introducción: contexto del tema en la realidad peruana/puneña y la identificación del problema que tu monografía aborda.'
+  }
+];
+
+const GUIA_SECCIONES = {
+  introduccion: { titulo:'Introducción', items:['Contexto amplio del tema (mundial → Perú → Puno → UPEU)','Planteamiento del problema: ¿qué se desconoce o qué falla existe?','Justificación: ¿para qué sirve este trabajo?','Objetivos: general (1) y específicos (3-5)','Hipótesis (si aplica)'] },
+  objetivos: { titulo:'Objetivos', items:['Objetivo general: empieza con verbo en infinitivo (Determinar, Evaluar, Analizar...)','Específicos: deben ser alcanzables, medibles y derivados del general','Cada objetivo específico genera una parte de tus resultados'] },
+  marco: { titulo:'Marco Teórico', items:['Antecedentes: estudios similares previos (últimos 10 años)','Bases teóricas: conceptos y fundamentos de tu tema','Normativa aplicable: NTP, Codex Alimentarius, DS peruanos','Definición de términos: términos técnicos del trabajo'] },
+  metodologia: { titulo:'Metodología', items:['Lugar y fecha: institución, ciudad, mes y año','Materiales: lista de insumos, reactivos, equipos con especificaciones','Procedimiento: paso a paso, verbos en pasado, orden cronológico','Análisis de datos: software, prueba estadística, nivel de significancia'] },
+  resultados: { titulo:'Resultados', items:['Solo presenta datos, no interpretes aquí','Usa tablas y figuras con numeración y título','Cada tabla/figura debe ir referenciada en el texto','Orden: sigue el orden de tus objetivos'] },
+  discusion: { titulo:'Discusión', items:['Compara tus resultados con la literatura citada','Explica diferencias o similitudes con otros estudios','Relaciona con la normativa vigente (NTP, Codex)','Explica las causas probables de tus hallazgos'] },
+  conclusiones: { titulo:'Conclusiones', items:['Una conclusión por objetivo específico','Afirmaciones verificadas por tus datos (no suposiciones)','Breve y directas: no repitas la metodología','Recomendaciones: qué trabajo futuro se sugiere'] },
+};
+
+const CONECTORES = [
+  { cat:'Para añadir información', items:['Asimismo,','Además,','Del mismo modo,','De igual manera,','En este sentido,'] },
+  { cat:'Para contrastar', items:['Sin embargo,','No obstante,','Por el contrario,','A pesar de que...','En contraste con...'] },
+  { cat:'Para causa-efecto', items:['Por lo tanto,','En consecuencia,','Dado que...','Debido a que...','Como resultado,'] },
+  { cat:'Para concluir', items:['En conclusión,','Finalmente,','En síntesis,','Los resultados muestran que...','Se puede afirmar que...'] },
+  { cat:'Para citar', items:['Según [Autor] (año),...','[Autor] (año) afirma que...','De acuerdo con [Autor] (año),...','Como señala [Autor] (año),...','Los estudios de [Autor] (año) indican que...'] },
+];
+
+const GUIA_APA = [
+  { tipo:'Libro', formato:'Apellido, N. (año). <em>Título en cursiva</em>. Editorial.', ejemplo:'Ranken, M. D. (2000). <em>Manual de industrias de los alimentos</em>. Acribia.' },
+  { tipo:'Artículo', formato:'Apellido, N. (año). Título del artículo. <em>Nombre de la Revista</em>, <em>vol</em>(núm), pp–pp. https://doi.org/...', ejemplo:'García, A. (2019). Calidad microbiológica de leche cruda. <em>Revista de Ciencia e Ingeniería</em>, <em>12</em>(3), 45–58.' },
+  { tipo:'Tesis', formato:'Apellido, N. (año). <em>Título de la tesis</em> [Tipo de tesis, Universidad]. Repositorio.', ejemplo:'López, M. (2021). <em>Evaluación de BPM en planta láctea UPEU</em> [Tesis de licenciatura, Universidad Peruana Unión]. Repositorio UPEU.' },
+  { tipo:'Web', formato:'Organización. (año). <em>Título</em>. URL', ejemplo:'FAO. (2023). <em>Codex Alimentarius: leche y productos lácteos</em>. https://www.fao.org/...' },
+];
+
+const HABITOS_AC = [
+  { id:'escribir', n:'Escribir 15 minutos', e:'✍️', desc:'Aunque sea un párrafo. La consistencia supera la inspiración.', peso:80 },
+  { id:'leer', n:'Leer una fuente', e:'📖', desc:'Un artículo, un capítulo. Luego hacer una ficha de lectura.', peso:80 },
+  { id:'avanzar', n:'Avanzar una sección', e:'📄', desc:'Completar aunque sea una subsección de la estructura.', peso:80 },
+  { id:'referencias', n:'Agregar una referencia', e:'🔖', desc:'Registrar bien una cita antes de olvidarla.', peso:20 },
+  { id:'revisar', n:'Revisar lo escrito', e:'🔍', desc:'Leer en voz alta lo de ayer y corregir.', peso:20 },
+];
+
+const CONSEJOS = [
+  '"Escribe borrador de corrido; corrige en sesiones separadas. El cerebro no puede crear y criticar al mismo tiempo." — Principio de redacción académica',
+  '"Un párrafo = una idea. Si tu párrafo tiene dos ideas, tienes dos párrafos." — Regla estructural básica',
+  '"La introducción se escribe al final. Cuando termines los resultados, sabrás qué problema estabas resolviendo." — Estrategia de investigadores experimentados',
+  '"Citar no es copiar. Parafrasear demuestra comprensión; copiar demuestra que copiaste." — Integridad académica',
+  '"La metodología debe ser reproducible. Si alguien no puede repetir tu experimento leyendo tu metodología, reescríbela." — Principio de reproducibilidad',
+  '"No escribas \"En el presente trabajo se...\" cuando puedes escribir simplemente lo que hiciste." — Economía del lenguaje académico',
+  '"Los resultados son lo que encontraste. La discusión es lo que significa. Nunca confundas las dos secciones." — Estructura IMRYD',
+  '"Cada objetivo específico debe generar exactamente un resultado. Si tienes 4 objetivos, debes tener 4 resultados." — Coherencia metodológica',
+];
+
+// ══════════════════════════════ PANEL NAV
+function show(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  const keys = ['inicio','monografia','escritura','referencias','ejercicios','habitos','exportar'];
+  document.querySelectorAll('nav button')[keys.indexOf(id)].classList.add('active');
+  if(id==='inicio') renderInicio();
+  if(id==='monografia') renderMonografia();
+  if(id==='escritura') { renderEscrituras(); renderGuiaSecciones(); renderConectores(); }
+  if(id==='referencias') { renderRefs(); renderGuiaAPA(); }
+  if(id==='ejercicios') renderEjercicios();
+  if(id==='habitos') renderHabitos();
+  if(id==='exportar') renderExportSummary();
+}
+
+// ══════════════════════════════ INICIO
+function renderInicio() {
+  const escs = getEscs();
+  const refs = getRefs();
+  const totalW = escs.reduce((a,e) => a+cw(e.texto||''), 0);
+  const hoy = new Date().toISOString().split('T')[0];
+  const habs = getHabs();
+  const diasActivos = new Set(escs.map(e => e.fecha?.split('T')[0])).size;
+
+  document.getElementById('stats').innerHTML = [
+    {n:escs.length, l:'Borradores'},
+    {n:refs.length, l:'Referencias'},
+    {n:totalW, l:'Palabras'},
+    {n:diasActivos, l:'Días activos'},
+  ].map(s => `<div class="stat"><div class="stat-n">${s.n}</div><div class="stat-l">${s.l}</div></div>`).join('');
+
+  // Progreso capítulos
+  const caps = getCaps();
+  const done = caps.filter(c=>c.estado==='done').length;
+  const pct = Math.round((done/caps.length)*100);
+  document.getElementById('inicio-progreso').innerHTML = `
+    <p style="font-size:0.85rem;margin-bottom:0.5rem;">Capítulos completados: <strong style="color:var(--text)">${done} de ${caps.length}</strong></p>
+    <div class="prog-wrap" style="height:10px;"><div class="prog-bar" style="width:${pct}%"></div></div>
+    <div class="prog-label"><span>${pct}% completado</span><span>${caps.length-done} secciones restantes</span></div>
+    ${caps.map(c => `
+      <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.4rem;font-size:0.8rem;">
+        <div style="width:8px;height:8px;border-radius:50%;background:${c.estado==='done'?'var(--green2)':c.estado==='progress'?'var(--blue2)':'var(--border)'}"></div>
+        <span style="color:${c.estado==='done'?'var(--green2)':c.estado==='progress'?'var(--blue2)':'var(--muted)'};">${c.num}. ${c.nombre}</span>
+      </div>
+    `).join('')}
+  `;
+
+  // Tarea de hoy
+  const dayN = new Date().getDay();
+  const tareas = ['Revisar y reescribir lo escrito esta semana (lunes)','Escribir 1 párrafo del marco teórico (martes)','Agregar 2 referencias APA y hacer fichas (miércoles)','Avanzar metodología o resultados (jueves)','Leer en voz alta y corregir (viernes)','Sesión libre de escritura — sin presión (sábado)','Planificar la semana siguiente (domingo)'];
+  document.getElementById('tarea-hoy').innerHTML = `
+    <p style="font-size:0.88rem;line-height:1.6;color:var(--text);">${tareas[dayN]}</p>
+    <div class="btn-row"><button class="btn btn-gold" onclick="show('escritura')" style="font-size:0.55rem;">Ir a escribir →</button></div>
+  `;
+
+  // Última escritura
+  const ult = escs[0];
+  document.getElementById('ultima-escritura').innerHTML = ult
+    ? `<div style="font-size:0.8rem;font-weight:600;margin-bottom:0.25rem;">${ult.titulo||'Sin título'}</div>
+       <div style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--muted);">${new Date(ult.fecha).toLocaleDateString('es-PE')} · ${cw(ult.texto)} palabras</div>
+       <div style="font-size:0.82rem;color:#888;margin-top:0.4rem;font-style:italic;">"${(ult.texto||'').substring(0,100)}..."</div>`
+    : `<div style="color:var(--muted);font-size:0.85rem;font-style:italic;">Aún no hay escritura guardada.</div>`;
+
+  // Consejo
+  const idx = new Date().getDate() % CONSEJOS.length;
+  document.getElementById('consejo-rotativo').innerHTML = CONSEJOS[idx];
+
+  // Header palabras
+  document.getElementById('header-palabras').textContent = `${totalW} palabras totales`;
+}
+
+// ══════════════════════════════ MONOGRAFÍA
+function autoGuardarMono() {
+  S.set('mono', {
+    titulo: v('mono-titulo'), curso: v('mono-curso'), autor: v('mono-autor'),
+    asesor: v('mono-asesor'), fecha: v('mono-fecha'), hipotesis: v('mono-hipotesis'),
+    tipo: v('mono-tipo'), estado: v('mono-estado'),
+  });
+  renderMeta();
+}
+
+function renderMonografia() {
+  const m = getMono();
+  ['titulo','curso','autor','asesor','fecha','hipotesis','tipo','estado'].forEach(k => {
+    const el = document.getElementById('mono-'+k);
+    if(el && m[k]) el.value = m[k];
+  });
+  renderChapters();
+  renderMeta();
+  renderChecklist();
+  renderDias();
+}
+
+function renderChapters() {
+  const caps = getCaps();
+  const tree = document.getElementById('chapter-tree');
+  const stLabel = {pending:'Pendiente', progress:'En progreso', done:'Completado'};
+  const stClass = {pending:'st-pending', progress:'st-progress', done:'st-done'};
+  tree.innerHTML = caps.map((c,i) => `
+    <li class="chapter-item">
+      <div class="chapter-head" onclick="toggleChapter(${i})">
+        <span class="chapter-num">${c.num}</span>
+        <span class="chapter-name">${c.nombre}</span>
+        <select class="chapter-status ${stClass[c.estado]}" onclick="event.stopPropagation()" onchange="cambiarEstadoCap(${i}, this.value)" style="background:transparent;border:none;font-family:'IBM Plex Mono',monospace;font-size:0.55rem;cursor:pointer;color:inherit;">
+          <option value="pending" ${c.estado==='pending'?'selected':''}>Pendiente</option>
+          <option value="progress" ${c.estado==='progress'?'selected':''}>En progreso</option>
+          <option value="done" ${c.estado==='done'?'selected':''}>Completado</option>
+        </select>
+        <button onclick="event.stopPropagation();borrarCap(${i})" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:0.75rem;">✕</button>
+      </div>
+      <div class="chapter-body" id="cb-${i}">
+        <div style="padding-top:0.75rem;">
+        ${(c.subs||[]).map((s,j) => `
+          <div class="sub-item">
+            <div class="sub-check ${c.checks?.[j]?'done':''}" onclick="toggleSub(${i},${j})">
+              ${c.checks?.[j]?'✓':''}
+            </div>
+            <span style="flex:1;color:${c.checks?.[j]?'var(--green2)':'var(--muted)'};">${s}</span>
+          </div>
+        `).join('')}
+        </div>
+      </div>
+    </li>
+  `).join('');
+}
+
+function toggleChapter(i) {
+  const b = document.getElementById('cb-'+i);
+  b.classList.toggle('open');
+}
+function cambiarEstadoCap(i, val) {
+  const caps = getCaps(); caps[i].estado = val; S.set('caps', caps);
+  renderChapters(); renderInicio();
+}
+function toggleSub(i, j) {
+  const caps = getCaps();
+  if(!caps[i].checks) caps[i].checks = {};
+  caps[i].checks[j] = !caps[i].checks[j];
+  S.set('caps', caps); renderChapters();
+}
+function borrarCap(i) {
+  const caps = getCaps(); caps.splice(i,1); S.set('caps', caps); renderChapters();
+}
+function abrirModalCapitulo() { document.getElementById('modal-cap').classList.add('open'); }
+function guardarCapitulo() {
+  const num = v('cap-num'), nombre = v('cap-nombre'), estado = v('cap-estado');
+  if(!nombre) { toast('Agrega un nombre'); return; }
+  const subs = v('cap-subs').split('\n').map(s=>s.trim()).filter(Boolean);
+  const caps = getCaps();
+  caps.push({ id: Date.now(), num, nombre, estado, subs });
+  S.set('caps', caps); cerrarModal('modal-cap'); renderChapters();
+  document.getElementById('cap-num').value='';
+  document.getElementById('cap-nombre').value='';
+  document.getElementById('cap-subs').value='';
+}
+
+function renderMeta() {
+  const escs = getEscs();
+  const total = escs.reduce((a,e) => a+cw(e.texto||''), 0);
+  const meta = parseInt(document.getElementById('meta-palabras').value) || 5000;
+  const pct = Math.min(100, Math.round((total/meta)*100));
+  document.getElementById('meta-bar').style.width = pct+'%';
+  document.getElementById('meta-actual').textContent = total+' escritas';
+  document.getElementById('meta-pct').textContent = pct+'%';
+}
+function actualizarMeta() { renderMeta(); }
+
+function renderDias() {
+  const fecha = v('mono-fecha');
+  const el = document.getElementById('dias-entrega');
+  if(!fecha) { el.innerHTML = '<p style="font-size:0.85rem;color:var(--muted);">Ingresa la fecha de entrega para ver la cuenta regresiva.</p>'; return; }
+  const dias = Math.ceil((new Date(fecha) - new Date()) / (1000*60*60*24));
+  const color = dias < 7 ? 'var(--red)' : dias < 14 ? 'var(--gold)' : 'var(--green2)';
+  el.innerHTML = `
+    <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:${color};line-height:1;">${Math.max(0,dias)}</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--muted);margin-top:4px;">DÍAS PARA LA ENTREGA</div>
+    ${dias < 7 ? '<p style="font-size:0.8rem;color:var(--red);margin-top:0.4rem;">⚠️ Fecha próxima. Prioriza la revisión final.</p>' : ''}
+  `;
+}
+
+const CHECKLIST_ITEMS = [
+  'Portada con todos los datos (título, autor, curso, docente, fecha)',
+  'Resumen/Abstract (150-250 palabras)',
+  'Índice de contenidos actualizado',
+  'Introducción con planteamiento y objetivos claros',
+  'Marco teórico con citas en APA 7',
+  'Metodología reproducible y detallada',
+  'Resultados con tablas/figuras numeradas',
+  'Discusión comparada con literatura',
+  'Conclusiones una por objetivo',
+  'Referencias completas en APA 7',
+  'Ortografía y gramática revisadas',
+  'Márgenes y formato según normas UPEU',
+];
+function renderChecklist() {
+  const checks = S.get('checklist') || {};
+  document.getElementById('checklist-general').innerHTML = CHECKLIST_ITEMS.map((item,i) => `
+    <div style="display:flex;gap:0.5rem;align-items:center;padding:0.3rem 0;border-bottom:1px solid var(--border2);">
+      <div class="sub-check ${checks[i]?'done':''}" onclick="toggleCheck(${i})">
+        ${checks[i]?'✓':''}
+      </div>
+      <span style="font-size:0.82rem;color:${checks[i]?'var(--green2)':'var(--muted)'};">${item}</span>
+    </div>
+  `).join('');
+}
+function toggleCheck(i) {
+  const c = S.get('checklist') || {}; c[i] = !c[i]; S.set('checklist', c); renderChecklist();
+}
+
+// ══════════════════════════════ ESCRITURA
+function guardarEscritura() {
+  const texto = v('esc-texto');
+  if(!texto.trim()) { toast('Escribe algo primero'); return; }
+  const escs = getEscs();
+  escs.unshift({ id:Date.now(), fecha:new Date().toISOString(),
+    titulo: v('esc-titulo')||'Sin título', seccion: v('esc-seccion'),
+    tipo: v('esc-tipo'), tiempo: parseInt(v('esc-tiempo'))||25,
+    texto, notas: v('esc-notas') });
+  S.set('escrituras', escs);
+  limpiarEscritura(); renderEscrituras(); renderMeta();
+  toast('✓ Borrador guardado');
+}
+function limpiarEscritura() {
+  ['esc-titulo','esc-texto','esc-notas'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('esc-seccion').value='introduccion';
+  document.getElementById('esc-tipo').value='borrador';
+  document.getElementById('esc-wc').textContent='0 palabras';
+}
+document.getElementById('esc-texto').addEventListener('input', function(){
+  document.getElementById('esc-wc').textContent = cw(this.value)+' palabras';
+});
+
+function renderEscrituras() {
+  const fil = v('filtro-seccion'), filT = v('filtro-tipo-esc');
+  let escs = getEscs();
+  if(fil) escs = escs.filter(e=>e.seccion===fil);
+  if(filT) escs = escs.filter(e=>e.tipo===filT);
+  const cont = document.getElementById('escrituras-list');
+  if(!escs.length){ cont.innerHTML = `<div class="empty"><div class="empty-ico">📭</div><p>No hay borradores aún. Escribe tu primera sesión.</p></div>`; return; }
+  const secLabel = {'introduccion':'Introducción','objetivos':'Objetivos','marco':'Marco Teórico','metodologia':'Metodología','resultados':'Resultados','discusion':'Discusión','conclusiones':'Conclusiones','referencias':'Referencias','otro':'Otro'};
+  cont.innerHTML = escs.map(e => `
+    <div class="card card-sm" style="margin-bottom:0.75rem;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.4rem;">
+        <div>
+          <div style="font-weight:600;font-size:0.95rem;">${e.titulo}</div>
+          <div class="tag-row" style="margin-top:0.25rem;">
+            <span class="badge gold">${secLabel[e.seccion]||e.seccion}</span>
+            <span class="badge">${e.tipo}</span>
+            <span class="badge">${cw(e.texto)} palabras</span>
+            <span class="badge">${e.tiempo} min</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.4rem;align-items:center;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;color:var(--muted);">${new Date(e.fecha).toLocaleDateString('es-PE')}</span>
+          <button class="btn btn-ghost" style="font-size:0.5rem;padding:0.25rem 0.5rem;" onclick="borrarEsc(${e.id})">✕</button>
+        </div>
+      </div>
+      <div style="font-size:0.88rem;color:#aaa;line-height:1.7;white-space:pre-wrap;">${e.texto}</div>
+      ${e.notas ? `<div style="margin-top:0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--muted);border-top:1px solid var(--border);padding-top:0.4rem;">Fuentes: ${e.notas}</div>` : ''}
+    </div>
+  `).join('');
+}
+function borrarEsc(id) {
+  S.set('escrituras', getEscs().filter(e=>e.id!==id)); renderEscrituras(); renderMeta(); toast('Eliminado');
+}
+
+function renderGuiaSecciones() {
+  const el = document.getElementById('guia-secciones');
+  el.innerHTML = Object.entries(GUIA_SECCIONES).map(([k,g]) => `
+    <div style="margin-bottom:0.75rem;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--gold);margin-bottom:0.3rem;">${g.titulo}</div>
+      ${g.items.map(i => `<div style="display:flex;gap:0.5rem;font-size:0.78rem;color:#aaa;margin-bottom:0.2rem;"><span style="color:var(--gold);">·</span><span>${i}</span></div>`).join('')}
+    </div>
+  `).join('');
+}
+
+function renderConectores() {
+  const el = document.getElementById('conectores-list');
+  el.innerHTML = CONECTORES.map(cat => `
+    <div style="margin-bottom:0.6rem;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.3rem;">${cat.cat}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
+        ${cat.items.map(i => `<span onclick="copiarConector('${i}')" style="background:var(--bg);border:1px solid var(--border);padding:0.15rem 0.5rem;border-radius:3px;font-size:0.75rem;cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background='var(--bg)'">${i}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+function copiarConector(t) {
+  navigator.clipboard.writeText(t).catch(()=>{});
+  toast('Copiado: '+t);
+}
+
+// POMODORO
+let pomoInterval = null, pomoSec = 25*60, pomoRunning = false;
+function iniciarPomodoro() {
+  document.getElementById('pomodoro-card').style.display = 'block';
+  resetPomo();
+}
+function updatePomoDisplay() {
+  const m = Math.floor(pomoSec/60), s = pomoSec%60;
+  document.getElementById('pomo-display').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function startPomo() {
+  if(pomoRunning) return; pomoRunning = true;
+  pomoInterval = setInterval(() => {
+    pomoSec--;updatePomoDisplay();
+    if(pomoSec<=0){clearInterval(pomoInterval);pomoRunning=false;toast('🍅 ¡Pomodoro completo! Descansa 5 minutos.');}
+  },1000);
+}
+function pausePomo(){clearInterval(pomoInterval);pomoRunning=false;}
+function resetPomo(){pausePomo();pomoSec=25*60;updatePomoDisplay();}
+function closePomo(){resetPomo();document.getElementById('pomodoro-card').style.display='none';}
+
+// ══════════════════════════════ REFERENCIAS
+const REF_CAMPOS = {
+  libro: [
+    {id:'ref-editorial',label:'Editorial',ph:'Ej: Acribia'},
+    {id:'ref-edition',label:'Edición (si no es primera)',ph:'Ej: 3.ª ed.'},
+  ],
+  articulo: [
+    {id:'ref-revista',label:'Nombre de la revista',ph:'Ej: Food Chemistry'},
+    {id:'ref-vol',label:'Volumen(número)',ph:'Ej: 15(3)'},
+    {id:'ref-pages',label:'Páginas',ph:'Ej: 45–58'},
+  ],
+  tesis: [
+    {id:'ref-gradotesis',label:'Tipo de tesis',ph:'Tesis de licenciatura / maestría'},
+    {id:'ref-univtesis',label:'Universidad',ph:'Ej: Universidad Peruana Unión'},
+    {id:'ref-repo',label:'Repositorio institucional',ph:'URL del repositorio'},
+  ],
+  web: [
+    {id:'ref-org',label:'Organización responsable',ph:'Ej: FAO, MINSA, INDECOPI'},
+    {id:'ref-fecha-acceso',label:'Fecha de acceso',ph:'Ej: 15 de mayo de 2024'},
+  ],
+  norma: [
+    {id:'ref-codigo',label:'Código de la norma',ph:'Ej: NTP 202.001:2016'},
+    {id:'ref-organismo',label:'Organismo emisor',ph:'Ej: INDECOPI'},
+  ],
+};
+
+function mostrarCamposRef() {
+  const tipo = v('ref-tipo');
+  const cont = document.getElementById('campos-extra-ref');
+  const campos = REF_CAMPOS[tipo] || [];
+  cont.innerHTML = `<div class="grid2">${campos.map(c => `
+    <div class="fgroup">
+      <label>${c.label}</label>
+      <input type="text" id="${c.id}" placeholder="${c.ph}">
+    </div>
+  `).join('')}</div>`;
+}
+
+function genAPA(ref) {
+  const {tipo,autor,year,titulo} = ref;
+  if(tipo==='libro') return `${autor} (${year}). <em>${titulo}</em>${ref.edition?' ('+ref.edition+')':''}. ${ref.editorial||''}${ref.doi?'. '+ref.doi:''}.`;
+  if(tipo==='articulo') return `${autor} (${year}). ${titulo}. <em>${ref.revista||'Revista'}</em>, <em>${ref.vol||''}</em>, ${ref.pages||''}${ref.doi?'. https://doi.org/'+ref.doi.replace('https://doi.org/',''):''}.`;
+  if(tipo==='tesis') return `${autor} (${year}). <em>${titulo}</em> [${ref.gradotesis||'Tesis'}, ${ref.univtesis||'Universidad'}]. ${ref.repo||ref.doi||'Repositorio institucional'}.`;
+  if(tipo==='web') return `${ref.org||autor}. (${year}). <em>${titulo}</em>. ${ref.doi||'URL'}.`;
+  if(tipo==='norma') return `${ref.organismo||autor}. (${year}). <em>${ref.codigo||titulo}: ${titulo}</em>. ${ref.organismo||''}.`;
+  return `${autor} (${year}). ${titulo}.`;
+}
+
+function previsualizarAPA() {
+  const ref = buildRefObj();
+  document.getElementById('apa-preview').style.display='block';
+  document.getElementById('apa-preview').innerHTML = genAPA(ref);
+}
+
+function buildRefObj() {
+  const tipo = v('ref-tipo');
+  const campos = REF_CAMPOS[tipo]||[];
+  const extra = {};
+  campos.forEach(c => { extra[c.id.replace('ref-','')] = v(c.id); });
+  return { tipo, autor:v('ref-autor'), year:v('ref-year'), titulo:v('ref-titulo'), doi:v('ref-doi'), tags:v('ref-tags'), ...extra };
+}
+
+function guardarRef() {
+  const ref = buildRefObj();
+  if(!ref.autor||!ref.titulo){ toast('Completa autor y título'); return; }
+  const refs = getRefs();
+  refs.push({ id:Date.now(), ...ref, apa: genAPA(ref) });
+  S.set('refs', refs);
+  ['ref-autor','ref-year','ref-titulo','ref-doi','ref-tags'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('campos-extra-ref').innerHTML='';
+  document.getElementById('apa-preview').style.display='none';
+  renderRefs(); toast('✓ Referencia guardada');
+}
+
+function renderRefs() {
+  const buscar = (v('buscar-ref')||'').toLowerCase();
+  const filTipo = v('filtro-ref-tipo');
+  let refs = getRefs();
+  if(filTipo) refs = refs.filter(r=>r.tipo===filTipo);
+  if(buscar) refs = refs.filter(r => (r.autor+r.titulo+r.tags).toLowerCase().includes(buscar));
+  const cont = document.getElementById('refs-list');
+  if(!refs.length){ cont.innerHTML=`<div class="empty"><div class="empty-ico">📚</div><p>Sin referencias aún.</p></div>`; return; }
+  const tipoClass = {libro:'rt-libro',articulo:'rt-articulo',tesis:'rt-tesis',web:'rt-web',norma:'rt-libro'};
+  cont.innerHTML = refs.map(r => `
+    <div class="ref-item">
+      <span class="ref-tipo ${tipoClass[r.tipo]||''}"> ${r.tipo}</span>
+      <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.2rem;">${r.titulo}</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--muted);">${r.autor} · ${r.year}</div>
+      ${r.tags ? `<div style="margin-top:0.3rem;">${r.tags.split(',').map(t=>`<span class="badge" style="margin-right:3px;font-size:0.5rem;">${t.trim()}</span>`).join('')}</div>` : ''}
+      <div class="ref-cita" onclick="copiarConector('${r.apa?.replace(/<[^>]*>/g,'')}')" title="Click para copiar la cita APA">${r.apa||''}</div>
+      <div class="btn-row" style="margin-top:0.5rem;">
+        <button class="btn btn-ghost" style="font-size:0.5rem;" onclick="copiarRefAPA(${r.id})">Copiar APA</button>
+        <button class="btn btn-ghost" style="font-size:0.5rem;" onclick="borrarRef(${r.id})">✕ Eliminar</button>
+      </div>
+    </div>
+  `).join('');
+}
+function copiarRefAPA(id) {
+  const ref = getRefs().find(r=>r.id===id);
+  if(ref) { navigator.clipboard.writeText(ref.apa?.replace(/<[^>]*>/g,'')||'').catch(()=>{}); toast('APA copiado al portapapeles'); }
+}
+function borrarRef(id) { S.set('refs', getRefs().filter(r=>r.id!==id)); renderRefs(); toast('Referencia eliminada'); }
+
+function renderGuiaAPA() {
+  document.getElementById('guia-apa').innerHTML = GUIA_APA.map(g => `
+    <div style="margin-bottom:0.85rem;padding-bottom:0.85rem;border-bottom:1px solid var(--border2);">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;color:var(--blue2);margin-bottom:0.3rem;">${g.tipo.toUpperCase()}</div>
+      <div style="font-size:0.78rem;color:#aaa;line-height:1.5;margin-bottom:0.4rem;">${g.formato}</div>
+      <div style="font-size:0.75rem;color:var(--muted);font-style:italic;">${g.ejemplo}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('guia-cita-texto').innerHTML = `
+    <div style="font-size:0.8rem;line-height:1.7;color:#aaa;">
+      <p style="margin-bottom:0.5rem;"><strong style="color:var(--text);">Una obra, un autor:</strong><br>(García, 2020) o García (2020) afirma que...</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:var(--text);">Dos autores:</strong><br>(García y López, 2020)</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:var(--text);">Tres o más autores:</strong><br>(García et al., 2020)</p>
+      <p style="margin-bottom:0.5rem;"><strong style="color:var(--text);">Cita directa corta:</strong><br>"texto exacto" (García, 2020, p. 45)</p>
+      <p><strong style="color:var(--text);">Organización:</strong><br>(FAO, 2023) o FAO (2023) indica que...</p>
+    </div>
+  `;
+}
+
+// ══════════════════════════════ EJERCICIOS
+function renderEjercicios() {
+  const cont = document.getElementById('ejercicios-container');
+  cont.innerHTML = EJERCICIOS_AC.map(e => `
+    <div class="ej-card">
+      <div class="ej-head" onclick="toggleEj(${e.id})">
+        <div class="ej-num">0${e.id}</div>
+        <div style="flex:1;">
+          <div style="font-size:0.55rem;font-family:'IBM Plex Mono',monospace;letter-spacing:0.15em;color:var(--gold);margin-bottom:0.2rem;text-transform:uppercase;">${e.tag} · ${e.tiempo} min</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;">${e.emoji} ${e.titulo}</div>
+          <div style="font-size:0.85rem;color:var(--muted);margin-top:0.2rem;">${e.desc.substring(0,100)}...</div>
+        </div>
+        <span style="color:var(--muted);font-size:0.8rem;" id="ej-arrow-${e.id}">▼</span>
+      </div>
+      <div class="ej-body" id="ej-body-${e.id}">
+        <p style="margin-bottom:0.75rem;">${e.desc}</p>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;color:var(--gold);margin-bottom:0.4rem;text-transform:uppercase;">Pasos</div>
+        <ul class="step-list">${e.pasos.map((p,i) => `<li><span class="step-n">${i+1}.</span><span>${p}</span></li>`).join('')}</ul>
+        <div class="prompt-box">${e.prompt}</div>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="abrirModalEj(${e.id})">✍ Realizar este ejercicio</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+function toggleEj(id) {
+  const b = document.getElementById('ej-body-'+id);
+  const a = document.getElementById('ej-arrow-'+id);
+  b.classList.toggle('open');
+  a.textContent = b.classList.contains('open') ? '▲' : '▼';
+}
+
+// ══════════════════════════════ MODAL EJERCICIO
+let mejId = null, mejInterval = null, mejSec = 0;
+function abrirModalEj(id) {
+  const e = EJERCICIOS_AC.find(x=>x.id===id);
+  mejId = id;
+  mejSec = e.tiempo * 60;
+  document.getElementById('mej-label').textContent = `EJERCICIO 0${id} · ${e.tag} · ${e.tiempo} minutos`;
+  document.getElementById('mej-titulo').textContent = `${e.emoji} ${e.titulo}`;
+  document.getElementById('mej-desc').textContent = e.desc;
+  document.getElementById('mej-prompt').textContent = e.prompt;
+  document.getElementById('mej-texto').value = '';
+  document.getElementById('mej-wc').textContent = '0 palabras';
+  updateMejTimer();
+  document.getElementById('modal-ej').classList.add('open');
+}
+function updateMejTimer() {
+  const m=Math.floor(mejSec/60),s=mejSec%60;
+  document.getElementById('mej-timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function mejStart() {
+  if(mejInterval) return;
+  mejInterval = setInterval(()=>{ mejSec--; updateMejTimer(); if(mejSec<=0){mejStop();toast('⏱ Tiempo terminado');}},1000);
+}
+function mejStop(){clearInterval(mejInterval);mejInterval=null;}
+function mejReset(){mejStop(); const e=EJERCICIOS_AC.find(x=>x.id===mejId); if(e)mejSec=e.tiempo*60; updateMejTimer();}
+document.getElementById('mej-texto').addEventListener('input',function(){
+  document.getElementById('mej-wc').textContent=cw(this.value)+' palabras';
+});
+function guardarEjercicio() {
+  const texto = document.getElementById('mej-texto').value.trim();
+  if(!texto){toast('Escribe algo primero');return;}
+  const e = EJERCICIOS_AC.find(x=>x.id===mejId);
+  const escs = getEscs();
+  escs.unshift({ id:Date.now(), fecha:new Date().toISOString(),
+    titulo:`Ejercicio ${e.id} — ${e.titulo}`, seccion:'otro',
+    tipo:'borrador', tiempo:e.tiempo, texto, notas:`Ejercicio: ${e.tag}` });
+  S.set('escrituras', escs);
+  mejStop(); cerrarModal('modal-ej');
+  renderMeta(); toast('✓ Guardado en escritura');
+}
+
+// ══════════════════════════════ HÁBITOS
+function today() { return new Date().toISOString().split('T')[0]; }
+function getLast30() {
+  return Array.from({length:30},(_,i)=>{
+    const d=new Date(); d.setDate(d.getDate()-(29-i));
+    return d.toISOString().split('T')[0];
+  });
+}
+function renderHabitos() {
+  const habs = getHabs();
+  const t = today();
+  document.getElementById('habitos-panel').innerHTML = HABITOS_AC.map(h => {
+    const days = getLast30();
+    const pct = Math.round((days.filter(d=>habs[h.id]?.[d]).length/30)*100);
+    return `
+      <div class="card ${h.peso===80?'accent-green':'accent-gold'}" style="margin-bottom:0.75rem;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.4rem;">
+          <div>
+            <span style="font-size:1.2rem;">${h.e}</span>
+            <span style="font-family:'Playfair Display',serif;font-weight:700;margin-left:0.5rem;">${h.n}</span>
+            <span class="badge ${h.peso===80?'green':'gold'}" style="margin-left:0.5rem;">${h.peso}%</span>
+          </div>
+          <button class="btn ${habs[h.id]?.[t]?'btn-green':'btn-ghost'}" style="font-size:0.55rem;" onclick="toggleHab('${h.id}')">
+            ${habs[h.id]?.[t]?'✓ Hecho':'○ Marcar'}
+          </button>
+        </div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:0.5rem;">${h.desc}</div>
+        <div class="habit-grid">
+          ${days.map(d=>{
+            const done=habs[h.id]?.[d]; const isT=d===t;
+            return `<div class="hd ${done?'hdone':''} ${isT?'htoday':''}" onclick="toggleHabDay('${h.id}','${d}')" title="${d}">${d.split('-')[2]}</div>`;
+          }).join('')}
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.4rem;">
+          <div class="prog-wrap" style="flex:1;"><div class="prog-bar" style="width:${pct}%"></div></div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--muted);">${pct}%</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+function toggleHab(id){toggleHabDay(id,today());}
+function toggleHabDay(id,day){
+  const h=getHabs(); if(!h[id])h[id]={};
+  h[id][day]=!h[id][day]; S.set('habitos',h); renderHabitos();
+}
+function guardarNotaSesion(){
+  const t = document.getElementById('nota-sesion').value.trim();
+  if(!t){toast('Escribe algo primero');return;}
+  const escs=getEscs();
+  escs.unshift({id:Date.now(),fecha:new Date().toISOString(),titulo:'Nota de sesión — '+today(),seccion:'otro',tipo:'nota',tiempo:5,texto:t,notas:''});
+  S.set('escrituras',escs); document.getElementById('nota-sesion').value='';
+  toast('✓ Nota guardada'); toggleHab('escribir');
+}
+
+// ══════════════════════════════ EXPORTAR
+function renderExportSummary() {
+  const escs=getEscs(), refs=getRefs(), mono=getMono();
+  document.getElementById('export-summary').innerHTML = `
+    <div class="grid3">
+      <div><div class="stat-n" style="font-size:1.5rem;">${escs.length}</div><div class="stat-l">Borradores</div></div>
+      <div><div class="stat-n" style="font-size:1.5rem;">${refs.length}</div><div class="stat-l">Referencias</div></div>
+      <div><div class="stat-n" style="font-size:1.5rem;">${escs.reduce((a,e)=>a+cw(e.texto||''),0)}</div><div class="stat-l">Palabras</div></div>
+    </div>
+    ${mono.titulo ? `<p style="margin-top:0.75rem;font-size:0.85rem;color:var(--muted);font-style:italic;">"${mono.titulo}"</p>` : ''}
+  `;
+  const checkItems = CHECKLIST_ITEMS;
+  const checks = S.get('checklist')||{};
+  const done = checkItems.filter((_,i)=>checks[i]).length;
+  document.getElementById('lista-final').innerHTML = `
+    <div style="margin-bottom:0.5rem;font-size:0.8rem;color:var(--muted);">${done} de ${checkItems.length} ítems completados</div>
+    <div class="prog-wrap"><div class="prog-bar" style="width:${Math.round(done/checkItems.length*100)}%"></div></div>
+    ${checkItems.map((item,i)=>`
+      <div style="display:flex;gap:0.5rem;align-items:center;padding:0.3rem 0;border-bottom:1px solid var(--border2);font-size:0.78rem;">
+        <span style="color:${checks[i]?'var(--green2)':'var(--border)'};">${checks[i]?'✓':'○'}</span>
+        <span style="color:${checks[i]?'var(--green2)':'var(--muted)'};">${item}</span>
+      </div>
+    `).join('')}
+  `;
+}
+
+function exportHTML() {
+  const escs=getEscs(), refs=getRefs(), mono=getMono(), caps=getCaps();
+  const secLabel = {'introduccion':'Introducción','objetivos':'Objetivos','marco':'Marco Teórico','metodologia':'Metodología','resultados':'Resultados','discusion':'Discusión','conclusiones':'Conclusiones','referencias':'Referencias','otro':'Otro'};
+  const secciones = ['introduccion','objetivos','marco','metodologia','resultados','discusion','conclusiones','referencias'];
+  
+  const html = `<!DOCTYPE html><html lang="es">
+<head><meta charset="UTF-8"><title>${mono.titulo||'Monografía'}</title>
+<style>
+  body{font-family:Georgia,serif;max-width:800px;margin:0 auto;padding:3rem 2rem;color:#111;line-height:1.8;background:#fafafa;}
+  h1{font-size:1.8rem;border-bottom:3px solid #d4a017;padding-bottom:0.5rem;margin-bottom:0.5rem;}
+  h2{font-size:1.3rem;margin-top:2.5rem;margin-bottom:0.5rem;color:#333;border-left:3px solid #d4a017;padding-left:0.75rem;}
+  h3{font-size:1rem;color:#555;margin:1.5rem 0 0.4rem;}
+  .meta{font-family:monospace;font-size:0.7rem;color:#888;margin-bottom:2rem;}
+  .borrador{background:white;border:1px solid #ddd;border-left:3px solid #d4a017;padding:1.5rem;margin-bottom:1.5rem;border-radius:3px;}
+  .badge{font-family:monospace;font-size:0.6rem;background:#f0f0f0;padding:0.15rem 0.4rem;border-radius:10px;margin-right:4px;}
+  .ref-item{border-bottom:1px solid #eee;padding:0.75rem 0;font-size:0.9rem;}
+  @media print{.no-print{display:none;}}
+</style></head><body>
+<h1>${mono.titulo||'Monografía'}</h1>
+<div class="meta">
+  Autor: ${mono.autor||'—'} · Curso: ${mono.curso||'—'} · Asesor: ${mono.asesor||'—'}<br>
+  Tipo: ${mono.tipo||'—'} · Exportado: ${new Date().toLocaleDateString('es-PE')}
+  ${mono.hipotesis ? '<br>Hipótesis: '+mono.hipotesis : ''}
+</div>
+
+<h2>Estructura de la monografía</h2>
+${caps.map(c=>`<p><strong>${c.num}. ${c.nombre}</strong> — <em>${c.estado==='done'?'Completado':c.estado==='progress'?'En progreso':'Pendiente'}</em>${c.subs?.length?'<br>'+c.subs.map(s=>'· '+s).join(' '):''}.</p>`).join('')}
+
+${secciones.map(sec => {
+  const secEscs = escs.filter(e=>e.seccion===sec);
+  if(!secEscs.length) return '';
+  return `<h2>${secLabel[sec]}</h2>
+${secEscs.map(e=>`
+<div class="borrador">
+  <h3>${e.titulo} <span class="badge">${e.tipo}</span> <span class="badge">${cw(e.texto)} palabras</span></h3>
+  <p>${e.texto.replace(/\n/g,'<br>')}</p>
+  ${e.notas?`<p style="font-family:monospace;font-size:0.7rem;color:#888;">Fuentes: ${e.notas}</p>`:''}
+</div>`).join('')}`;
+}).join('')}
+
+${refs.length ? `<h2>Referencias Bibliográficas (APA 7)</h2>
+${refs.sort((a,b)=>a.autor>b.autor?1:-1).map(r=>`<div class="ref-item">${r.apa||''}</div>`).join('')}` : ''}
+
+</body></html>`;
+  
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=`monografia-${today()}.html`; a.click();
+  toast('✓ Monografía exportada');
+}
+
+function exportRefs() {
+  const refs=getRefs();
+  if(!refs.length){toast('Sin referencias aún');return;}
+  const txt = refs.sort((a,b)=>a.autor>b.autor?1:-1)
+    .map(r=>r.apa?.replace(/<[^>]*>/g,'')||'').join('\n\n');
+  const blob=new Blob([txt],{type:'text/plain'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=`referencias-apa-${today()}.txt`; a.click();
+  toast('✓ Referencias exportadas');
+}
+
+function exportJSON() {
+  const data={mono:getMono(),escrituras:getEscs(),refs:getRefs(),caps:getCaps(),habitos:getHabs(),checklist:S.get('checklist'),exportado:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=`respaldo-monografia-${today()}.json`; a.click();
+  toast('✓ JSON exportado');
+}
+
+function borrarTodo() {
+  if(!confirm('¿Seguro? Se borrará todo: escrituras, referencias, estructura y hábitos.')) return;
+  ['mono','escrituras','refs','caps','habitos','checklist'].forEach(k=>localStorage.removeItem('gmr_'+k));
+  toast('Todo borrado'); renderInicio();
+}
+
+// ══════════════════════════════ UTILS
+function v(id){const el=document.getElementById(id);return el?el.value:'';}
+function cw(s){return s.trim()?s.trim().split(/\s+/).length:0;}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function cerrarModal(id){document.getElementById(id).classList.remove('open');}
+
+// ══════════════════════════════ INIT
+mostrarCamposRef();
+renderGuiaSecciones();
+renderConectores();
+renderGuiaAPA();
+renderEjercicios();
+renderInicio();
+
+// Cerrar modales con Escape
+document.addEventListener('keydown', e => { if(e.key==='Escape') document.querySelectorAll('.overlay.open').forEach(m=>m.classList.remove('open')); });
+</script>
+</body>
+</html>
